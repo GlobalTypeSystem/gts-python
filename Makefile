@@ -94,16 +94,16 @@ build: py-env
 	$(PYTHON) -m pip install --upgrade build
 	$(PYTHON) -m build --outdir dist ./gts
 
-# Install the locally built wheel, equivalent to installing the published gts package
+# Install the locally built wheel, equivalent to installing the published gts-python package
 install-local: $(if $(filter $(PY_ENV_PYTHON),$(PYTHON)),$(PY_ENV_PYTHON))
 	@rm -rf $(LOCAL_DIST_DIR)
 	$(PYTHON) -m pip install --upgrade build
 	$(PYTHON) -m build --outdir $(LOCAL_DIST_DIR) ./gts
-	$(PYTHON) -m pip install --force-reinstall $(LOCAL_DIST_DIR)/gts-*.whl
+	$(PYTHON) -m pip install --force-reinstall $(LOCAL_DIST_DIR)/gts_python-*.whl
 
-# Uninstall gts from the selected interpreter
+# Uninstall gts-python from the selected interpreter
 uninstall-local:
-	$(PYTHON) -m pip uninstall --yes gts
+	$(PYTHON) -m pip uninstall --yes gts-python
 	@rm -f $(INSTALL_STAMP)
 
 # Remove venv and build artifacts

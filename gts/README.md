@@ -7,8 +7,10 @@ The package targets GTS specification 0.17.0 and requires Python 3.9 or later. `
 ## Installation
 
 ```bash
-python -m pip install gts
+python -m pip install gts-python
 ```
+
+The import package and the command are both named `gts`. The PyPI project named `gts` is unrelated to this library.
 
 The package installs these runtime dependencies:
 
