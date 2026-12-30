@@ -1,14 +1,33 @@
 [build-system]
-requires = ["hatchling>=1.21.1"]
+# 1.27 is the first release with PEP 639 license metadata.
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "gts"
-version = "0.17.0"
+name = "gts-python"
+version = "0.17.1"
 description = "Global Type System (GTS) helpers: identifiers, parsing, validation, and operations"
 readme = "README.md"
 authors = [{ name = "GTS Community" }]
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+# Copies of the repository-root files: distributions cannot include files from
+# outside the project directory.
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["gts", "global-type-system", "json-schema", "type-system", "validation", "identifiers"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
 requires-python = ">=3.9"
 dependencies = [
   "jsonschema[format-nongpl]>=4.18,<5",
@@ -27,11 +46,18 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/globaltypesystem"
-Repository = "https://github.com/globaltypesystem/gts-python"
+Homepage = "https://github.com/GlobalTypeSystem"
+Repository = "https://github.com/GlobalTypeSystem/gts-python"
+Issues = "https://github.com/GlobalTypeSystem/gts-python/issues"
+Changelog = "https://github.com/GlobalTypeSystem/gts-python/releases"
+Specification = "https://github.com/GlobalTypeSystem/gts-spec"
 
 [project.scripts]
 gts = "gts._cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gts"]
+
+[tool.hatch.build.targets.sdist]
+# Leave out the repository-root `python -m gts` trampoline and local config.
+only-include = ["src/gts", "README.md", "LICENSE", "NOTICE", "pyproject.toml"]

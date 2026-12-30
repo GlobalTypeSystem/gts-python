@@ -55,7 +55,7 @@ GTS requires Python 3.9 or later. `google-re2` ships wheels for CPython 3.10–3
 
 ### Local development
 
-From the repository root, build and install the same wheel artifact that will later be published and installed with `pip install gts`. `install-local` requires an explicit `PYTHON` environment variable so you choose the target interpreter:
+From the repository root, build and install the same wheel artifact that will later be published and installed with `pip install gts-python`. `install-local` requires an explicit `PYTHON` environment variable so you choose the target interpreter:
 
 ```bash
 PYTHON=.venv/bin/python make install-local
@@ -73,11 +73,19 @@ Use `make build` when you only need the distributable artifacts. Remove the loca
 
 ### Published package
 
-After `gts` is published to PyPI, install it with:
+After `gts-python` is published to PyPI, install it with:
 
 ```bash
-pip install gts
+pip install gts-python
 ```
+
+The import package and the command are both named `gts`. The PyPI project named `gts` is unrelated to this library.
+
+### Releasing
+
+1. Set `version` in `gts/pyproject.toml`, then regenerate `gts/openapi.json` (`make install`, then `.venv/bin/gts openapi-spec --out gts/openapi.json`). Merge to `main`.
+2. Optionally run the **Publish** workflow by hand to upload that version to TestPyPI.
+3. Publish a GitHub release tagged `v<version>`. The workflow checks the tag against the package version, tests the built wheel, and uploads it to PyPI. Pre-releases are built but not uploaded.
 
 ## Usage
 

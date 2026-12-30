@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GTS Server",
-    "version": "0.15.0"
+    "version": "0.17.1"
   },
   "paths": {
     "/entities": {
@@ -202,20 +202,51 @@
       "post": {
         "summary": "Register a batch of GTS Type Schemas",
         "operationId": "add_schemas_type_schemas_post",
+        "parameters": [
+          {
+            "name": "validate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Validate"
+            }
+          },
+          {
+            "name": "validation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Validation"
+            }
+          },
+          {
+            "name": "gts-ref-validation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/GtsRefValidationMode",
+              "default": "any-valid"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "items": {
-                  "additionalProperties": true,
-                  "type": "object"
-                },
                 "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
                 "title": "Body"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -1047,6 +1078,13 @@
           "type": {
             "type": "string",
             "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
           }
         },
         "type": "object",

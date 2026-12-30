@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import sys
 import time
+from importlib import metadata
 from typing import Any
 
 from fastapi import Body, FastAPI, Query
@@ -99,6 +100,13 @@ class ValidateEntityRequest(BaseModel):
         return self.entity_id or self.gts_id or ""
 
 
+def _package_version() -> str:
+    try:
+        return metadata.version("gts-python")
+    except metadata.PackageNotFoundError:  # running from a source tree
+        return "unknown"
+
+
 class GtsHttpServer:
     def __init__(
         self,
@@ -111,7 +119,7 @@ class GtsHttpServer:
         self.host = host
         self.port = port
         self.base_url = f"http://{self.host}:{self.port}"
-        self.app = FastAPI(title="GTS Server", version="0.15.0")
+        self.app = FastAPI(title="GTS Server", version=_package_version())
         self.app.add_middleware(
             _RequestLoggingMiddleware,  # type: ignore[arg-type]
             verbose=self.ops.verbose,
